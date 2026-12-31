@@ -4,7 +4,10 @@
   "pad_ts": [4101, 4112, 4123],
   "transfusion_v": [4101, 4112, 4123]
  },
- "sampling_seeds": [97101, 97102, 97103],
+ "sampling_seeds": {
+  "pad_ts": [97101, 97102, 97103],
+  "transfusion_v": [97101, 97102, 97103]
+ },
  "pilot": {"n": 16384, "seed": 303},
  "check": {"n": 16384, "seed": 404, "screen": 4096, "top": 3, "replicates": 200},
  "samplers": [

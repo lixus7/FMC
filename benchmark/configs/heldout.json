@@ -8,7 +8,14 @@
   "conv": [5101],
   "ddpm": [5101]
  },
- "sampling_seeds": [93101, 93102, 93103],
+ "sampling_seeds": {
+  "diffusion_ts": [93101, 93102, 93103],
+  "transfusion_v": [93101, 93102, 93103],
+  "pad_ts": [93101, 93102, 93103],
+  "transfusion_x0": [93101, 93102, 93103],
+  "conv": [93101, 93102, 93103],
+  "ddpm": [93101, 93102, 93103]
+ },
  "pilot": {"n": 16384, "seed": 303},
  "check": {"n": 16384, "seed": 404, "screen": 4096, "top": 3, "replicates": 200},
  "samplers": [

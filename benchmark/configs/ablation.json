@@ -4,7 +4,10 @@
   "diffusion_ts": [901, 912, 923],
   "ddpm": [901, 912, 923]
  },
- "sampling_seeds": [98101, 98102],
+ "sampling_seeds": {
+  "diffusion_ts": [98101, 98102],
+  "ddpm": [98101, 98102]
+ },
  "pilot": {"n": 16384, "seed": 303},
  "samplers": [
   {"name": "ddim_full", "solver": "ddim", "steps": null},

@@ -69,6 +69,7 @@ def train_network(x, alphas_cumprod, updates=3000):
 
 
 def main():
+    torch.set_num_threads(min(4, torch.get_num_threads()))        # these small matrices gain nothing from more threads
     torch.manual_seed(0)
     train, val, test = sequences(8000, 1), sequences(2048, 2), sequences(4096, 3)
     alphas_cumprod = cosine_schedule()

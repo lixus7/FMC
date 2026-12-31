@@ -137,7 +137,7 @@ def test(args):
         real = real[np.sort(np.random.default_rng(54321).choice(len(real), n, replace=False))]
     features, padts, model = encoder(real), args.family == "pad_ts", samplers.model
     out.mkdir(parents=True, exist_ok=True)
-    for seed in config["sampling_seeds"]:
+    for seed in config["sampling_seeds"][args.family]:
         noise, x = noise_like(real, n, seed).to(args.device), {}
         x["public"] = public_sample(model, args.family, train.shape[1:], n, seed * 7 + 13)
         if not padts:

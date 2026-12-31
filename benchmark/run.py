@@ -148,7 +148,7 @@ def test(args):
     config, train, (real,), spec, encoder, samplers, out = setup(args, "test")
     features = encoder(real)
     out.mkdir(parents=True, exist_ok=True)
-    for seed in config["sampling_seeds"]:
+    for seed in config["sampling_seeds"][args.family]:
         noise, rows = noise_like(real, len(real), seed).to(args.device), []
         for s in config["samplers"]:
             start = time.time()
