@@ -1,0 +1,53 @@
+benchmark,data_set,independent,models_calibrated,sampler,nfe,cfid,vds,fdds,long_discriminative,long_predictive
+PaD-TS,Sines,1,1,real data,,0.00664322,,,,
+PaD-TS,Sines,1,1,public,250,0.0138542,0.000528395,0.000325222,,
+PaD-TS,Sines,1,1,unipc_20,20,0.010879,0.00045192,0.000336966,,
+PaD-TS,Sines,1,1,fmc_20,20,0.010285,0.000407052,0.000395272,,
+PaD-TS,Sines,1,1,fmc+_20,20,0.0101742,0.000405153,0.000668295,,
+PaD-TS,Sines,1,1,final_20,20,0.0102303,0.000409276,0.000406583,,
+PaD-TS,MuJoCo,1,2,real data,,0.0505912,,,,
+PaD-TS,MuJoCo,1,2,public,500,0.111032,0.00537046,0.0165291,,
+PaD-TS,MuJoCo,1,2,unipc_20,20,0.072799,0.00272256,0.0139355,,
+PaD-TS,MuJoCo,1,2,fmc_20,20,0.0639461,0.00196214,0.0141299,,
+PaD-TS,MuJoCo,1,2,fmc+_20,20,0.062803,0.00185648,0.01568,,
+PaD-TS,MuJoCo,1,2,final_20,20,0.0630007,0.00188385,0.0155208,,
+PaD-TS,Stocks,0,2,real data,,0.00221509,,,,
+PaD-TS,Stocks,0,2,public,250,0.510708,0.0601533,0.277724,,
+PaD-TS,Stocks,0,2,unipc_20,20,0.139865,0.0150681,0.251375,,
+PaD-TS,Stocks,0,2,fmc_20,20,0.0330292,0.00302496,0.264159,,
+PaD-TS,Stocks,0,2,fmc+_20,20,0.0248947,0.00181478,0.251204,,
+PaD-TS,Stocks,0,2,final_20,20,0.0274888,0.00231959,0.243592,,
+PaD-TS,Energy,0,3,real data,,0.0109898,,,,
+PaD-TS,Energy,0,3,public,500,0.121024,0.00920933,0.0951794,,
+PaD-TS,Energy,0,3,unipc_20,20,0.0501568,0.0035148,0.0706101,,
+PaD-TS,Energy,0,3,fmc_20,20,0.0367393,0.00209956,0.0560244,,
+PaD-TS,Energy,0,3,fmc+_20,20,0.0325085,0.00195389,0.0540049,,
+PaD-TS,Energy,0,3,final_20,20,0.0349689,0.00217598,0.0632629,,
+TransFusion,Sines,1,3,real data,,0.033853,,,,
+TransFusion,Sines,1,3,public,1000,0.154621,,,0.122403,0.249072
+TransFusion,Sines,1,3,"public, dropout active",1000,0.124063,,,0.090944,0.248365
+TransFusion,Sines,1,3,unipc_20,20,0.096486,,,0.107543,0.248317
+TransFusion,Sines,1,3,fmc_20,20,0.0555876,,,0.0252258,0.247927
+TransFusion,Sines,1,3,fmc+_20,20,0.0555876,,,0.0252258,0.247927
+TransFusion,Sines,1,3,final_20,20,0.0739617,,,0.265244,0.247906
+TransFusion,Stocks,0,3,real data,,0.00707206,,,,
+TransFusion,Stocks,0,3,public,1000,0.0685265,,,0.459619,0.0620148
+TransFusion,Stocks,0,3,"public, dropout active",1000,0.0634899,,,0.486497,0.0627637
+TransFusion,Stocks,0,3,unipc_20,20,0.0701155,,,0.477881,0.0620316
+TransFusion,Stocks,0,3,fmc_20,20,0.0197943,,,0.383745,0.0618638
+TransFusion,Stocks,0,3,fmc+_20,20,0.0194005,,,0.0365226,0.0618621
+TransFusion,Stocks,0,3,final_20,20,0.0328616,,,0.390432,0.0620242
+TransFusion,Energy,0,3,real data,,0.0016597,,,,
+TransFusion,Energy,0,3,public,1000,0.0162624,,,0.465319,0.0117379
+TransFusion,Energy,0,3,"public, dropout active",1000,0.0253986,,,0.323815,0.0115885
+TransFusion,Energy,0,3,unipc_20,20,0.0224794,,,0.474225,0.011795
+TransFusion,Energy,0,3,fmc_20,20,0.00567939,,,0.333263,0.0115754
+TransFusion,Energy,0,3,fmc+_20,20,0.00565595,,,0.204505,0.0115765
+TransFusion,Energy,0,3,final_20,20,0.010681,,,0.0256809,0.0115757
+TransFusion,Air quality,0,2,real data,,0.0240667,,,,
+TransFusion,Air quality,0,2,public,1000,0.0864651,,,0.231207,0.00245649
+TransFusion,Air quality,0,2,"public, dropout active",1000,0.135491,,,0.0995807,0.0016485
+TransFusion,Air quality,0,2,unipc_20,20,0.0644686,,,0.274034,0.00281815
+TransFusion,Air quality,0,2,fmc_20,20,0.0539809,,,0.194719,0.00247991
+TransFusion,Air quality,0,2,fmc+_20,20,0.054149,,,0.12913,0.00218649
+TransFusion,Air quality,0,2,final_20,20,0.0616381,,,0.186932,0.00237705

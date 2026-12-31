@@ -1,0 +1,28 @@
+{
+ "description": "198 benchmark models: solvers, FMC at three budgets, the final map",
+ "model_seeds": {
+  "diffusion_ts": [2101, 2112, 2123],
+  "transfusion_v": [3101, 3112, 3123],
+  "pad_ts": [3101, 3112, 3123],
+  "transfusion_x0": [3101, 3112, 3123],
+  "conv": [2101, 2112, 2123],
+  "ddpm": [2101, 2112, 2123]
+ },
+ "sampling_seeds": [97101, 97102, 97103, 99101, 99102, 99103],
+ "pilot": {"n": 16384, "seed": 303},
+ "check": {"n": 16384, "seed": 404, "screen": 4096, "top": 3, "replicates": 200},
+ "samplers": [
+  {"name": "ddim_full", "solver": "ddim", "steps": null, "learned_scores": true},
+  {"name": "ancestral", "steps": null, "learned_scores": true},
+  {"name": "unipc_20", "solver": "unipc", "steps": 20, "learned_scores": true},
+  {"name": "unipc_12", "solver": "unipc", "steps": 12},
+  {"name": "unipc_8", "solver": "unipc", "steps": 8},
+  {"name": "ddim_20", "solver": "ddim", "steps": 20},
+  {"name": "dpmpp_20", "solver": "dpmpp", "steps": 20},
+  {"name": "fmc_20", "solver": "unipc", "steps": 20, "calibrate": {}, "learned_scores": true},
+  {"name": "fmc_12", "solver": "unipc", "steps": 12, "calibrate": {}},
+  {"name": "fmc_8", "solver": "unipc", "steps": 8, "calibrate": {}},
+  {"name": "final_20", "solver": "unipc", "steps": 20, "calibrate": {"places": [], "final": true}},
+  {"name": "fmc_final_20", "solver": "unipc", "steps": 20, "calibrate": {"final": true}}
+ ]
+}

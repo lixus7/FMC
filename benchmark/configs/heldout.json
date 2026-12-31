@@ -1,0 +1,20 @@
+{
+ "description": "110 held-out models: UniPC, FMC, the final map, and both",
+ "model_seeds": {
+  "diffusion_ts": [5101],
+  "transfusion_v": [5101],
+  "pad_ts": [5101, 5112, 5123],
+  "transfusion_x0": [5101, 5112, 5123],
+  "conv": [5101],
+  "ddpm": [5101]
+ },
+ "sampling_seeds": [93101, 93102, 93103],
+ "pilot": {"n": 16384, "seed": 303},
+ "check": {"n": 16384, "seed": 404, "screen": 4096, "top": 3, "replicates": 200},
+ "samplers": [
+  {"name": "unipc_20", "solver": "unipc", "steps": 20},
+  {"name": "fmc_20", "solver": "unipc", "steps": 20, "calibrate": {}},
+  {"name": "final_20", "solver": "unipc", "steps": 20, "calibrate": {"places": [], "final": true}},
+  {"name": "fmc_final_20", "solver": "unipc", "steps": 20, "calibrate": {"final": true}}
+ ]
+}

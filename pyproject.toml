@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fmc-timeseries"
+version = "1.0.0"
+description = "Forward-marginal calibration for time-series diffusion models"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["torch>=2.0", "numpy"]
+
+[project.optional-dependencies]
+benchmark = ["scipy", "scikit-learn", "pandas", "einops", "tqdm", "timm", "ema-pytorch", "sktime", "matplotlib"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["fmc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
