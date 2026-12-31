@@ -56,7 +56,7 @@ sampler.fit()               # once per model
 x = sampler.sample(4096)    # (4096, length, channels)
 ```
 
-- `network(x, t)` takes states of shape `(n, length, channels)` and integer noise levels. Set `prediction` to `"x0"`, `"eps"` or `"v"`.
+- `network(x, t)` takes states of shape `(n, length, channels)` and integer noise levels, in evaluation mode. Set `prediction` to `"x0"`, `"eps"` or `"v"`.
 - `train` holds the training sequences in the scale of the network. The default clamps samples to `[-1, 1]`, and `clamp=None` switches this off.
 
 A model that is already accurate needs no calibration. The self-check therefore compares the samples with validation data and keeps the best of UniPC, FMC and FMC<sup>+</sup>, which also corrects the final output.

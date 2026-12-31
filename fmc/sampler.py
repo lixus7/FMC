@@ -12,7 +12,7 @@ MODES = ("plain", "fmc", "fmc+")
 class FMC:
     """Forward-marginal calibration of a fast solver for a trained time-series diffusion model.
 
-    network         network(x, t) with states x (n, L, d) and integer levels t (n,)
+    network         network(x, t) with states x (n, L, d) and integer levels t (n,), in evaluation mode
     alphas_cumprod  the noise schedule of the model, a table of length T
     train           the training sequences (N, L, d) in the scale the network was trained on
     prediction      what the network returns: "x0", "eps" or "v" (v = alpha eps - sigma x0)

@@ -115,6 +115,9 @@ ARCHIVE = {                                                       # pooled, spli
     "insect256": dict(sets=["InsectSound"], crop=(172, 428), train=30000, val=2048, test=4096),
     "ford256": dict(sets=["FordA", "FordB"], crop=(0, 256), train=6295, val=1024, test=2048)}
 NAMES = (*SYNTHETIC, *ARCHIVE)
+LABELS = {"gp24": "GP-24", "sines96": "Sines-96", "vdp48": "VdP-48", "vdp192": "VdP-192", "lorenz64": "Lorenz-64",
+          "lorenz192": "Lorenz-192", "spikes48": "Spikes-48", "tiselac23": "Tiselac-23", "crop46": "Crop-46",
+          "insect256": "Insect-256", "ford256": "Ford-256"}
 _LORENZ = dict(kind="lorenz", dt=0.02, scale=[48, 64, 56], shift=[-24, -32, 0])
 STRUCTURE = {"vdp48": dict(kind="velocity"), "vdp192": dict(kind="velocity"), "lorenz64": _LORENZ, "lorenz192": _LORENZ,
              "spikes48": dict(kind="zeros", channel=1)}

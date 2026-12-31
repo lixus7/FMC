@@ -43,3 +43,14 @@ def test_ablation_table():
         "dpmpp 20 calibrated": (0.58, 1, 13), "ddim full calibrated": (0.63, 2, 11), "reference 8": (0.60, 2, 11),
         "reference 50": (0.60, 2, 12)}
     assert {k: rows[k] for k in printed} == printed
+
+
+def test_readme_table():
+    left, _ = tables.main_table()
+    text = (tables.ROOT / "README.md").read_text()
+    rows = [line.replace("*", "").replace("−", "-").strip("| ").split(" | ") for line in text.splitlines() if line.count("|") == 6]
+    rows = [[c.strip() for c in r] for r in rows[2:]]
+    assert len(rows) == 7
+    for i, row in enumerate(rows):
+        full, unipc, fmc = left["ddim_full"][i], left["unipc_20"][i], left["FMC 20"][i]
+        assert row[1:4] == two([full, unipc, fmc]) and row[4] in (f"{100 * (fmc / unipc - 1):.0f}%", "0%")

@@ -115,7 +115,7 @@ def check(args):
     tensor = lambda f: torch.from_numpy(np.asarray(f)).to(args.device)
     plain, rows = {}, []
 
-    def compare(name, base, resample=True):
+    def compare(name, base):
         if base not in plain:
             f = encoder(to_data(samplers(entries[base], noise)))
             plain[base] = (f, context_fid(real, f))
@@ -175,7 +175,7 @@ def collect(args):
         for family, label in families.LABELS.items():
             for seed in config["model_seeds"][family]:
                 folder = Path(args.runs) / d / family / f"seed_{seed}" / name
-                key = dict(data_set=d, family=label, model_seed=seed)
+                key = dict(data_set=data.LABELS[d], family=label, model_seed=seed)
                 if (folder / "check.json").exists():
                     checks += [{**key, **r} for r in json.loads((folder / "check.json").read_text())]
                 for f in sorted(folder.glob("test_*.json")):

@@ -19,7 +19,10 @@ FAMILIES = HIGH + ["Conv", "DDPM"]
 
 def read(name):
     path = args.results / name
-    with open(path if path.exists() else ROOT / "results" / name) as f:
+    if not path.exists():
+        path = ROOT / "results" / name
+        print(f"note: {name} is not in {args.results}, the scores of the paper are used")
+    with open(path) as f:
         return list(csv.DictReader(f))
 
 
@@ -45,7 +48,7 @@ def per_model(name):
     """Mean C-FID over the sampling seeds, as scores[data set, family][model seed][sampler]."""
     runs = defaultdict(list)
     for r in read(f"{name}_runs.csv"):
-        runs[r["data_set"], r["family"], r["model_seed"], r["sampler"]].append(float(r["cfid"]))
+        runs[r["data_set"], r["family"], r["model_seed"], r["sampler"]].append(float(r["cfid"] or "inf"))
     out = defaultdict(lambda: defaultdict(dict))
     for (d, f, m, s), v in runs.items():
         out[d, f][m][s] = mean(v)
@@ -73,9 +76,9 @@ def per_setting(name, checked):
 
 
 def families(ratio, scores):
-    """Geometric means of ratio(setting) per family and over all of them."""
-    rows = [geomean(ratio(k) for k in scores if k[1] == f) for f in FAMILIES if any(k[1] == f for k in scores)]
-    return rows + [geomean(ratio(k) for k in scores)]
+    """Geometric means of ratio(setting) per family and over all of them, nan for a family without runs."""
+    groups = [[k for k in scores if k[1] == f] for f in FAMILIES] + [list(scores)]
+    return [geomean(ratio(k) for k in keys) if keys else math.nan for keys in groups]
 
 
 # ------------------------------------------------------------------------------------------------ tables
@@ -89,7 +92,7 @@ def main_table():
             ("ancestral", "ddim_full", "ddim_20", "dpmpp_20", "unipc_20", "FMC 20", "unipc_8", "FMC 8")}
     right = {s: families(lambda k, s=s: h[k][s] / h[k]["unipc_20"], h) for s in ("final map", "FMC", "FMC+")}
     names = FAMILIES + ["All families"]
-    cut = lambda a, b: f"{100 * (1 - a / b):.0f}%"
+    cut = lambda a, b: "" if math.isnan(a) else f"{100 * (1 - a / b):.0f}%"
     show("Table 1. C-FID, geometric mean over eleven data sets, lower is better",
          ["Family", "DDIM, T steps", "UniPC 20", "+ FMC", "Reduction", "UniPC 8", "+ FMC", "Reduction", "| Held-out: + FMC", "+ FMC+", "Reduction"],
          [[n, left["ddim_full"][i], left["unipc_20"][i], left["FMC 20"][i], cut(left["FMC 20"][i], left["unipc_20"][i]), left["unipc_8"][i],
