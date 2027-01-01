@@ -5,6 +5,7 @@
 <h3>Overcoming Sampling Bias in Time-Series Diffusion Models</h3>
 
 <p>
+<a href="https://arxiv.org/abs/2612.50395">Paper</a> &nbsp;·&nbsp;
 <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
 <a href="#use-it-with-your-model">Your model</a> &nbsp;·&nbsp;
 <a href="#results">Results</a> &nbsp;·&nbsp;
@@ -122,8 +123,14 @@ python paper/tables.py
 
 ## Citation
 
-<!-- Add the BibTeX entry of the arXiv version here. -->
-The BibTeX entry will follow with the arXiv version.
+```bibtex
+@article{yin2026moresteps,
+  title   = {More Steps Do Not Help: Overcoming Sampling Bias in Time-Series Diffusion Models},
+  author  = {Yin, Du and He, Estrid and Ba{\~n}uelos, Juli{\'a}n Jer{\'o}nimo and Yang, Yang and Hu, Feng and Luo, Yuchen and Tan, Yue and Xue, Hao and Sigg, Stephan and Salim, Flora},
+  journal = {arXiv preprint arXiv:2612.50395},
+  year    = {2026}
+}
+```
 
 ## License
 
