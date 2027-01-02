@@ -24,7 +24,7 @@ ax.set_ylim(0, HT)
 ax.axis("off")
 
 # projection: x = method (worst to best, best nearest to the reader), y = row (0 high-bias families, 1 all settings), z = ratio
-O, U, V, H = np.array([29.5, 67.6]), np.array([19.5, -3.1]), np.array([12.5, 17.0]), 96.9
+O, U, V, H = np.array([29.5, 74.6]), np.array([19.5, -3.1]), np.array([12.5, 17.0]), 89.9
 NX, NY = 8, 2
 
 

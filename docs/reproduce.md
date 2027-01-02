@@ -39,7 +39,7 @@ Each study has a configuration in [`benchmark/configs/`](../benchmark/configs) w
 |---|---:|---|---|
 | `heldout.json` | 110 | UniPC, FMC and FMC<sup>+</sup> on newly trained models (the default) | Tables 1 and 12, Figure 4a |
 | `benchmark.json` | 198 | All solvers, and FMC with 20, 12 and 8 evaluations | Tables 1 and 11, Figures 2, 4 and 5 |
-| `corrections.json` | 198 | 148 configurations of six training-free corrections | Table 5, Figure 6 |
+| `corrections.json` | 198 | 330 configurations of six training-free corrections | Table 5, Figure 6 |
 | `ablation.json` | 42 | Variants of the calibration | Table 10, Figure 7 |
 | `published.json` | 24 | The data sets of the PaD-TS and TransFusion papers | Tables 8 and 9, Figure 8 |
 

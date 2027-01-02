@@ -116,17 +116,14 @@ def heldout_table():
 def corrections_table():
     """Table 5: six training-free corrections with parameters from the self-check, and with the best parameters on test data."""
     b, kept = per_setting("benchmark", {"FMC": (["fmc_20"], "unipc_20"), "FMC+": (["fmc_20", "fmc_final_20"], "unipc_20")})
-    chosen, best, kept_first = defaultdict(list), {}, {}
+    chosen, best = defaultdict(list), {}
     for r in read("corrections_selected.csv"):
-        k = r["data_set"], r["family"], r["correction"]
-        chosen[k].append(float(r["test_cfid"]))
-        kept_first.setdefault(k, r["selected"] == "1")
+        chosen[r["data_set"], r["family"], r["correction"]].append(float(r["test_cfid"]))
     for r in read("corrections_all_configurations.csv"):
         k = r["data_set"], r["family"], r["correction"]
         best[k] = min(best.get(k, b[k[:2]]["unipc_20"]), float(r["cfid"] or "inf"))
-    for k in best:                                                # as in the paper, the choice of the self-check competes as
-        if kept_first[k]:                                         # well where it keeps a correction for the first model
-            best[k] = min(best[k], mean(chosen[k]))
+    for k in best:                                                # the choice of the self-check is a further candidate
+        best[k] = min(best[k], mean(chosen[k]))
     rows, high, won = [], [k for k in b if k[1] in HIGH], [k for k in b if kept[(*k, "FMC")] == 3]
     ratio = lambda value, keys: geomean(value(k) / b[k]["unipc_20"] for k in keys)
     for c in ("epsilon_scaling", "time_shift", "manifold_constraint", "frequency_regulation", "spectral_correction", "spectral_alignment"):

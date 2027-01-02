@@ -25,9 +25,9 @@ def test_main_table():
 def test_corrections_table():
     rows = {r[0]: r[1:] for r in tables.corrections_table()}
     printed = {
-        "Epsilon scaling": (0.69, 0.57, 0.68, 35, 38), "Time shift": (0.80, 0.71, 0.79, 39, 39),
-        "Manifold constraint": (0.96, 0.94, 0.96, 38, 38), "Frequency regulation": (0.83, 0.76, 0.83, 39, 39),
-        "Spectral correction": (0.81, 0.73, 0.80, 36, 37), "Spectral alignment": (0.88, 0.83, 0.88, 39, 39)}
+        "Epsilon scaling": (0.66, 0.54, 0.65, 34, 37), "Time shift": (0.75, 0.65, 0.73, 37, 39),
+        "Manifold constraint": (0.91, 0.87, 0.91, 38, 38), "Frequency regulation": (0.70, 0.59, 0.69, 37, 38),
+        "Spectral correction": (0.81, 0.73, 0.80, 36, 37), "Spectral alignment": (0.85, 0.79, 0.85, 39, 39)}
     for name, row in printed.items():
         assert tuple(round(v, 2) for v in rows[name]) == row, name
     assert two(rows["FMC"][:2]) == ["0.46", "0.33"] and two(rows["FMC+"][:2]) == ["0.40", "0.26"]
